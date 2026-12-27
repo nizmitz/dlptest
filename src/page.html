@@ -141,7 +141,7 @@
     <div class="stamp">Confidential</div>
   </header>
 
-  {{if .Msg}}<p class="msg">▸ {{.Msg}}</p>{{end}}
+  <!--MSG-->
 
   <section class="station" id="upload">
     <div class="no">Station<b>01</b></div>
@@ -157,8 +157,7 @@
       <table>
         <thead><tr><th>Uploaded file</th><th>Size</th><th>Received (UTC)</th></tr></thead>
         <tbody>
-        {{range .Uploads}}<tr><td class="name"><a href="/uploads/{{.Name}}">{{.Name}}</a></td><td>{{.Size}} B</td><td>{{.Time}}</td></tr>
-        {{else}}<tr><td colspan="3" class="empty">Nothing on the bench yet.</td></tr>{{end}}
+        <!--UPLOADS-->
         </tbody>
       </table>
     </div>
@@ -172,13 +171,7 @@
       <table>
         <thead><tr><th>Sample</th><th>Plain link</th><th><code>download</code> attr</th><th>Content‑Disposition</th><th>fetch → blob</th></tr></thead>
         <tbody>
-        {{range .Samples}}<tr>
-          <td class="name">{{.}}</td>
-          <td><a href="/download/{{.}}">open</a></td>
-          <td><a href="/download/{{.}}" download>save</a></td>
-          <td><a href="/download/{{.}}?attach=1">attach</a></td>
-          <td><a href="#" data-blob="/download/{{.}}">blob</a></td>
-        </tr>{{end}}
+        <!--SAMPLES-->
         </tbody>
       </table>
     </div>
@@ -218,7 +211,7 @@
   </section>
 
   <footer>
-    <span>dlptest · static go binary · 7 MB image</span>
+    <span>dlptest · cloudflare worker · r2</span>
     <span>upload · download · print · paste · watermark</span>
   </footer>
 </main>

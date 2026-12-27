@@ -1,0 +1,21 @@
+// dlptest.nizmitz.com: Cloudflare Worker + R2 (replaces the droplet Go container).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dlptest",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Sample files are bundled as binary modules; page.html stays a Text module (default rule).
+  "rules": [
+    {
+      "type": "Data",
+      "globs": ["**/*.bin", "**/*.pdf", "**/*.txt", "**/*.csv", "**/*.zip"],
+      "fallthrough": true,
+    },
+  ],
+  // Bucket lifecycle (set once, see README) expires uploads after 1 day.
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "dlptest-uploads" }],
+  // workers.dev is blocked by some Indonesian ISPs; the custom domain is the only URL.
+  "workers_dev": false,
+  "routes": [{ "pattern": "dlptest.nizmitz.com", "custom_domain": true }],
+  "observability": { "enabled": false },
+}
